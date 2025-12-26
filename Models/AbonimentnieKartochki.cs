@@ -7,6 +7,7 @@ namespace Kursa4API.Models
     public partial class AbonimentnieKartochki
     {
         public int ChitatelId { get; set; }
+        public string Surname { get; set; }
 
         public DateOnly DataAbonimenta { get; set; }
 

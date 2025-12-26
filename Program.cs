@@ -42,7 +42,12 @@ builder.Services.AddSwaggerGen(options =>
     });
     string connectionString = builder.Configuration.GetConnectionString("DefaultConnection")!;
 builder.Services.AddDbContext<KursovayaaContext>(opt => opt.UseSqlServer(connectionString));
+builder.Services.AddScoped<AbonimentService, AbonimentService>();
 builder.Services.AddScoped<ChitateliService, ChitateliService>();
+builder.Services.AddScoped<EkzemplyariService, EkzemplyariService>();
+builder.Services.AddScoped<KatalogKnigService, KatalogKnigService>();
+builder.Services.AddScoped<KnigiVNalichiiService, KnigiVNalichiiService>();
+builder.Services.AddScoped<VidachaKnigService, VidachaKnigService>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {
     options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters

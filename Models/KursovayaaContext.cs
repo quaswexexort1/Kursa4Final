@@ -54,6 +54,7 @@ public partial class KursovayaaContext : DbContext
             entity.ToTable("AbonimentnieKartochki");
 
             entity.Property(e => e.ChitatelId).ValueGeneratedNever();
+            entity.Property(e => e.Surname).HasColumnName("surname");
 
 
 
@@ -138,6 +139,7 @@ public partial class KursovayaaContext : DbContext
             entity.ToTable("VidachaKnig");
 
             entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Nazvanie).HasColumnName("nazvanie");
             entity.Property(e => e.DataVidachi).HasColumnName("dataVidachi");
             entity.Property(e => e.DataVozvrata).HasColumnName("dataVozvrata");
             entity.Property(e => e.DataVozvrata).HasColumnName("dataVozvrata");

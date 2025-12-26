@@ -7,7 +7,7 @@ namespace Kursa4API.Models
     public partial class VidachaKnig
     {
         public int Id { get; set; }
-
+        public string Nazvanie { get; set; }
         public int ChitatelId { get; set; }
 
         public DateOnly DataVidachi { get; set; }

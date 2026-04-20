@@ -1,12 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Kursa4API.Models
 {
 
     public partial class KnigiVnalichii
     {
-        public int IdKniga { get; set; }
+        [Key]
+        public int Id { get; set; }
 
         public bool IsAvailable { get; set; }
 

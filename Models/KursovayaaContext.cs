@@ -6,16 +6,11 @@ namespace Kursa4API.Models;
 
 public partial class KursovayaaContext : DbContext
 {
-    public KursovayaaContext()
+    public KursovayaaContext(DbContextOptions<KursovayaaContext> options)
+    : base(options)
     {
-        Database.EnsureCreated();
     }
 
-    public KursovayaaContext(DbContextOptions<KursovayaaContext> options)
-        : base(options)
-    {
-        Database.EnsureCreated();
-    }
 
     public virtual DbSet<AbonimentnieKartochki> AbonimentnieKartochkis { get; set; }
 
@@ -43,7 +38,7 @@ public partial class KursovayaaContext : DbContext
             .IsUnicode(true);
             entity.Property(e => e.Password)
             .HasMaxLength(2000)
-            .IsUnicode(false);
+            .IsUnicode(true);
 
         });
 
@@ -68,23 +63,24 @@ public partial class KursovayaaContext : DbContext
 
             entity.Property(e => e.Address)
                 .HasMaxLength(100)
-                .IsUnicode(false);
+                .IsUnicode(true);
             entity.Property(e => e.Email)
                 .HasMaxLength(30)
-                .IsUnicode(false);
+                .IsUnicode(true);
             entity.Property(e => e.FirstName)
                 .HasMaxLength(20)
-                .IsUnicode(false);
+                .IsUnicode(true);
             entity.Property(e => e.LastName)
                 .HasMaxLength(20)
-                .IsUnicode(false);
+                .IsUnicode(true);
             entity.Property(e => e.Phone)
                 .HasMaxLength(20)
-                .IsUnicode(false);
+                .IsUnicode(true);
 
-            entity.HasOne(d => d.Chitatel).WithOne(p => p.Chitateli)
-                .HasForeignKey<Chitateli>(d => d.ChitatelId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
+            entity.HasOne(d => d.Chitatel)
+                .WithOne(p => p.Chitateli)
+                .HasForeignKey<AbonimentnieKartochki>(d => d.ChitatelId)
+                .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_Chitateli_AbonimentnieKartochki");
         });
 
@@ -96,10 +92,10 @@ public partial class KursovayaaContext : DbContext
 
             entity.Property(e => e.Kolichestvo)
                 .HasMaxLength(50)
-                .IsUnicode(false);
+                .IsUnicode(true);
             entity.Property(e => e.Nazvanie)
                 .HasMaxLength(50)
-                .IsUnicode(false);
+                .IsUnicode(true);
         });
 
         modelBuilder.Entity<KatalogKnig>(entity =>
@@ -110,30 +106,31 @@ public partial class KursovayaaContext : DbContext
 
             entity.Property(e => e.Author)
                 .HasMaxLength(50)
-                .IsUnicode(false);
+                .IsUnicode(true);
             entity.Property(e => e.Genre)
                 .HasMaxLength(20)
-                .IsUnicode(false);
+                .IsUnicode(true);
             entity.Property(e => e.Publisher)
                 .HasMaxLength(50)
-                .IsUnicode(false);
+                .IsUnicode(true);
             entity.Property(e => e.Title)
                 .HasMaxLength(50)
-                .IsUnicode(false);
+                .IsUnicode(true);
         });
 
         modelBuilder.Entity<KnigiVnalichii>(entity =>
         {
-            entity
-                .HasNoKey()
-                .ToTable("KnigiVNalichii");
+            entity.ToTable("KnigiVNalichii");
 
-            entity.Property(e => e.IdKniga).ValueGeneratedOnAdd();
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.Id)
+                .ValueGeneratedOnAdd();
+
             entity.Property(e => e.Nazvanie)
                 .HasMaxLength(50)
-                .IsUnicode(false);
+                .IsUnicode(true);
         });
-
         modelBuilder.Entity<VidachaKnig>(entity =>
         {
             entity.ToTable("VidachaKnig");

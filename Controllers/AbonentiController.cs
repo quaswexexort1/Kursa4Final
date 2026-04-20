@@ -8,6 +8,7 @@ namespace Kursa4API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+
     [Authorize]
     public class AbonentiController : ControllerBase
     {
@@ -33,16 +34,17 @@ namespace Kursa4API.Controllers
         public async Task<ActionResult<AbonimentnieKartochki>> CreateAboniment([FromBody] AbonimentnieKartochki abon)
         {
             await abonimentService.Create(abon);
-            return CreatedAtAction(nameof(GetAbonimentById), new { Id = abon.ChitatelId }, abon);
+            return CreatedAtAction(nameof(GetAbonimentById), new { id = abon.Id }, abon);
         }
         [HttpPut("{id}")]
-        public async Task<ActionResult<AbonimentnieKartochki>> UpdateAboniment(int id, [FromBody] AbonimentnieKartochki abon)
+        public async Task<IActionResult> UpdateAboniment(int id, [FromBody] AbonimentnieKartochki abon)
         {
-            if (abon.ChitatelId != id) return BadRequest();
+            if (abon.Id != id) return BadRequest();
+
             await abonimentService.Update(abon);
             return NoContent();
         }
-        [HttpDelete("id")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             await abonimentService.Delete(id);

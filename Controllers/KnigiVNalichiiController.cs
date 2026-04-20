@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 namespace Kursa4API.Controllers
 {
     [Route("api/[controller]")]
-    [ApiController]
+    //[ApiController]
     [Authorize]
 
     public class KnigiVNalichiiController : ControllerBase
@@ -34,16 +34,21 @@ namespace Kursa4API.Controllers
         public async Task<ActionResult<KnigiVnalichii>> CreateKnigiVNalichii([FromBody] KnigiVnalichii knig)
         {
             await knigiVNalichiiService.Create(knig);
-            return CreatedAtAction(nameof(GetKnigiVNalichiiById), new { Id = knig.IdKniga }, knig);
+            return CreatedAtAction(nameof(GetKnigiVNalichiiById), new { id = knig.Id }, knig);
         }
         [HttpPut("{id}")]
-        public async Task<ActionResult<KnigiVnalichii>> UpdateKnigiVNalichii(int id, [FromBody] KnigiVnalichii knig)
+        public async Task<ActionResult<KnigiVnalichii>> UpdateKnigiVNalichii(
+            int id,
+            [FromBody] KnigiVnalichii knig)
         {
-            if (knig.IdKniga != id) return BadRequest();
+            if (knig.Id != id)
+                return BadRequest();
+
             await knigiVNalichiiService.Update(knig);
+
             return NoContent();
         }
-        [HttpDelete("id")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             await knigiVNalichiiService.Delete(id);

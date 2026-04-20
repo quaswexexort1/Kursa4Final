@@ -22,17 +22,25 @@ namespace Kursa4API.Services
         }
         public async Task Delete(int id)
         {
-            var knig = await db.KnigiVnalichiis.FindAsync(id);
-            if (knig != null)
+            var entity = await db.KnigiVnalichiis.FindAsync(id);
+
+            if (entity != null)
             {
-                db.KnigiVnalichiis.Remove(knig);
+                db.KnigiVnalichiis.Remove(entity);
                 await db.SaveChangesAsync();
             }
         }
         public async Task Update(KnigiVnalichii entity)
         {
-            db.Entry(entity).State = EntityState.Modified;
-            db.KnigiVnalichiis.Update(entity);
+            var existing = await db.KnigiVnalichiis.FindAsync(entity.Id);
+
+            if (existing == null)
+                return;
+
+            existing.Nazvanie = entity.Nazvanie;
+            existing.IsAvailable = entity.IsAvailable;
+
+
             await db.SaveChangesAsync();
         }
     }

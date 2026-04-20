@@ -31,10 +31,15 @@ namespace Kursa4API.Services
         }
         public async Task Update(AbonimentnieKartochki entity)
         {
-            db.Entry(entity).State = EntityState.Modified;
-            db.AbonimentnieKartochkis.Update(entity);
+            var existing = await db.AbonimentnieKartochkis.FindAsync(entity.Id);
+            if (existing == null) return;
+
+            existing.DataAbonimenta = entity.DataAbonimenta;
+            existing.DataVozvrataAbonimenta = entity.DataVozvrataAbonimenta;
+
             await db.SaveChangesAsync();
         }
+
 
     }
 }

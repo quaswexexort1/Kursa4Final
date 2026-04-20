@@ -142,15 +142,7 @@ public partial class KursovayaaContext : DbContext
             entity.Property(e => e.DataVozvrata).HasColumnName("dataVozvrata");
             entity.Property(e => e.IdKniga).HasColumnName("idKniga");
 
-            entity.HasOne(d => d.Chitatel).WithMany(p => p.VidachaKnigs)
-                .HasForeignKey(d => d.ChitatelId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_VidachaKnig_Chitateli");
 
-            entity.HasOne(d => d.IdKnigaNavigation).WithMany(p => p.VidachaKnigs)
-                .HasForeignKey(d => d.IdKniga)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_VidachaKnig_KatalogKnig");
         });
 
         OnModelCreatingPartial(modelBuilder);

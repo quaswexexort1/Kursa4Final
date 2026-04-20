@@ -94,19 +94,17 @@ namespace Kursa4API.Models
                 var issue = new VidachaKnig
                 {
                     Nazvanie = "Война и мир",
-                    ChitatelId = 1,
                     IdKniga = 1,
-                    DataVidachi = DateOnly.FromDateTime(DateTime.Now),
-                    DataVozvrata = DateOnly.FromDateTime(DateTime.Now.AddDays(14))
+                    DataVidachi = DateTime.Now,
+                    DataVozvrata = DateTime.Now.AddDays(14)
                 };
 
                 var issue2 = new VidachaKnig
                 {
                     Nazvanie = "Мастер и Маргарита",
-                    ChitatelId = 2,
                     IdKniga = 2,
-                    DataVidachi = DateOnly.FromDateTime(DateTime.Now),
-                    DataVozvrata = DateOnly.FromDateTime(DateTime.Now.AddDays(99))
+                    DataVidachi = DateTime.Now,
+                    DataVozvrata = DateTime.Now.AddDays(99)
                 };
                 context.VidachaKnigs.AddRange(issue, issue2);
                 context.SaveChanges();

@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 namespace Kursa4API.Controllers
 {
     [Route("api/[controller]")]
-    //[ApiController]
+    [ApiController]
     [Authorize]
 
     public class KnigiVNalichiiController : ControllerBase

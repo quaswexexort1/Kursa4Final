@@ -16,6 +16,7 @@ namespace Kursa4API.Controllers
 
         public VidachaKnigController(VidachaKnigService service)
         {
+
             this.vidachaKnigService = service;
         }
         [HttpGet]
@@ -34,16 +35,17 @@ namespace Kursa4API.Controllers
         public async Task<ActionResult<VidachaKnig>> CreateVidachaKnig([FromBody] VidachaKnig vida)
         {
             await vidachaKnigService.Create(vida);
-            return CreatedAtAction(nameof(GetVidachaKnigById), new { Id = vida.IdKniga }, vida);
+            return CreatedAtAction(nameof(GetVidachaKnigById), new { id = vida.Id }, vida);
         }
         [HttpPut("{id}")]
-        public async Task<ActionResult<VidachaKnig>> UpdateVidachaKnig(int id, [FromBody] VidachaKnig vida)
+        public async Task<IActionResult> UpdateVidachaKnig(int id, [FromBody] VidachaKnig vida)
         {
-            if (vida.IdKniga != id) return BadRequest();
+            if (vida.Id != id) return BadRequest();
+
             await vidachaKnigService.Update(vida);
             return NoContent();
         }
-        [HttpDelete("id")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             await vidachaKnigService.Delete(id);

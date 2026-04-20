@@ -31,8 +31,10 @@ namespace Kursa4API.Services
         }
         public async Task Update(VidachaKnig entity)
         {
-            db.Entry(entity).State = EntityState.Modified;
-            db.VidachaKnigs.Update(entity);
+            var existing = await db.VidachaKnigs.FindAsync(entity.Id);
+            if (existing == null) return;
+
+            db.Entry(existing).CurrentValues.SetValues(entity);
             await db.SaveChangesAsync();
         }
     }

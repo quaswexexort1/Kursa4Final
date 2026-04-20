@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace Kursa4API.Models
 {
@@ -8,16 +9,10 @@ namespace Kursa4API.Models
     {
         public int Id { get; set; }
         public string Nazvanie { get; set; }
-        public int ChitatelId { get; set; }
 
-        public DateOnly DataVidachi { get; set; }
-
-        public DateOnly DataVozvrata { get; set; }
+        public DateTime DataVidachi { get; set; }
+        public DateTime DataVozvrata { get; set; }
 
         public int IdKniga { get; set; }
-
-        public virtual Chitateli Chitatel { get; set; } = null!;
-
-        public virtual KatalogKnig IdKnigaNavigation { get; set; } = null!;
     }
 }

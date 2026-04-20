@@ -210,20 +210,23 @@ namespace Kursa4API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("ChitatelId")
+                    b.Property<int?>("ChitatelId")
                         .HasColumnType("int");
 
-                    b.Property<DateOnly>("DataVidachi")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("DataVidachi")
+                        .HasColumnType("datetime2")
                         .HasColumnName("dataVidachi");
 
-                    b.Property<DateOnly>("DataVozvrata")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("DataVozvrata")
+                        .HasColumnType("datetime2")
                         .HasColumnName("dataVozvrata");
 
                     b.Property<int>("IdKniga")
                         .HasColumnType("int")
                         .HasColumnName("idKniga");
+
+                    b.Property<int?>("KatalogKnigIdKniga")
+                        .HasColumnType("int");
 
                     b.Property<string>("Nazvanie")
                         .IsRequired()
@@ -234,7 +237,7 @@ namespace Kursa4API.Migrations
 
                     b.HasIndex("ChitatelId");
 
-                    b.HasIndex("IdKniga");
+                    b.HasIndex("KatalogKnigIdKniga");
 
                     b.ToTable("VidachaKnig", (string)null);
                 });
@@ -253,21 +256,13 @@ namespace Kursa4API.Migrations
 
             modelBuilder.Entity("Kursa4API.Models.VidachaKnig", b =>
                 {
-                    b.HasOne("Kursa4API.Models.Chitateli", "Chitatel")
+                    b.HasOne("Kursa4API.Models.Chitateli", null)
                         .WithMany("VidachaKnigs")
-                        .HasForeignKey("ChitatelId")
-                        .IsRequired()
-                        .HasConstraintName("FK_VidachaKnig_Chitateli");
+                        .HasForeignKey("ChitatelId");
 
-                    b.HasOne("Kursa4API.Models.KatalogKnig", "IdKnigaNavigation")
+                    b.HasOne("Kursa4API.Models.KatalogKnig", null)
                         .WithMany("VidachaKnigs")
-                        .HasForeignKey("IdKniga")
-                        .IsRequired()
-                        .HasConstraintName("FK_VidachaKnig_KatalogKnig");
-
-                    b.Navigation("Chitatel");
-
-                    b.Navigation("IdKnigaNavigation");
+                        .HasForeignKey("KatalogKnigIdKniga");
                 });
 
             modelBuilder.Entity("Kursa4API.Models.Chitateli", b =>

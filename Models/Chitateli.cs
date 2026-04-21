@@ -17,11 +17,6 @@ public partial class Chitateli
     public string Phone { get; set; } = null!;
 
     public string Email { get; set; } = null!;
-        [JsonIgnore]
-
-    public virtual AbonimentnieKartochki Chitatel { get; set; }
-        [JsonIgnore]
-
-        public virtual ICollection<VidachaKnig> VidachaKnigs { get; set; } = new List<VidachaKnig>();
+        
 }
 }

@@ -5,7 +5,7 @@
 namespace Kursa4API.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialFixв13dasdasads : Migration
+    public partial class FixAbonimentStructuredsa : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

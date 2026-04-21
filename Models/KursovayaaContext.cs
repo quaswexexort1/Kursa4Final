@@ -44,15 +44,15 @@ public partial class KursovayaaContext : DbContext
 
         modelBuilder.Entity<AbonimentnieKartochki>(entity =>
         {
-            entity.HasKey(e => e.ChitatelId);
+            entity.HasKey(e => e.Id);
 
-            entity.ToTable("AbonimentnieKartochki");
+            entity.Property(e => e.Id)
+                  .ValueGeneratedOnAdd();
 
-            entity.Property(e => e.ChitatelId).ValueGeneratedNever();
-            entity.Property(e => e.Surname).HasColumnName("surname");
-
-
-
+            entity.HasOne(e => e.Chitatel)
+                  .WithMany()
+                  .HasForeignKey(e => e.ChitatelId)
+                  .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<Chitateli>(entity =>
@@ -77,11 +77,6 @@ public partial class KursovayaaContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(true);
 
-            entity.HasOne(d => d.Chitatel)
-                .WithOne(p => p.Chitateli)
-                .HasForeignKey<AbonimentnieKartochki>(d => d.ChitatelId)
-                .OnDelete(DeleteBehavior.Cascade)
-                .HasConstraintName("FK_Chitateli_AbonimentnieKartochki");
         });
 
         modelBuilder.Entity<Ekzemplyari>(entity =>

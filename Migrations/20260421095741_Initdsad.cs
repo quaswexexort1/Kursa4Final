@@ -6,24 +6,25 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Kursa4API.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialFixв13das : Migration
+    public partial class Initdsad : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AlterColumn<DateTime>(
-                name: "dataVozvrata",
-                table: "VidachaKnig",
+                name: "DataVozvrataAbonimenta",
+                table: "AbonimentnieKartochkis",
                 type: "datetime2",
-                nullable: false,
+                nullable: true,
                 oldClrType: typeof(DateOnly),
-                oldType: "date");
+                oldType: "date",
+                oldNullable: true);
 
             migrationBuilder.AlterColumn<DateTime>(
-                name: "dataVidachi",
-                table: "VidachaKnig",
+                name: "DataAbonimenta",
+                table: "AbonimentnieKartochkis",
                 type: "datetime2",
-                nullable: false,
+                nullable: true,
                 oldClrType: typeof(DateOnly),
                 oldType: "date");
         }
@@ -32,20 +33,23 @@ namespace Kursa4API.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AlterColumn<DateOnly>(
-                name: "dataVozvrata",
-                table: "VidachaKnig",
+                name: "DataVozvrataAbonimenta",
+                table: "AbonimentnieKartochkis",
                 type: "date",
-                nullable: false,
+                nullable: true,
                 oldClrType: typeof(DateTime),
-                oldType: "datetime2");
+                oldType: "datetime2",
+                oldNullable: true);
 
             migrationBuilder.AlterColumn<DateOnly>(
-                name: "dataVidachi",
-                table: "VidachaKnig",
+                name: "DataAbonimenta",
+                table: "AbonimentnieKartochkis",
                 type: "date",
                 nullable: false,
+                defaultValue: new DateOnly(1, 1, 1),
                 oldClrType: typeof(DateTime),
-                oldType: "datetime2");
+                oldType: "datetime2",
+                oldNullable: true);
         }
     }
 }

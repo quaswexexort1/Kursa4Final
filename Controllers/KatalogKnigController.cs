@@ -43,7 +43,7 @@ namespace Kursa4API.Controllers
             await katalogKnigService.Update(kata);
             return NoContent();
         }
-        [HttpDelete("id")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             await katalogKnigService.Delete(id);

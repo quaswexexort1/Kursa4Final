@@ -43,7 +43,7 @@ namespace Kursa4API.Controllers
             await chitService.Update(chit);
             return NoContent();
         }
-        [HttpDelete("id")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             await chitService.Delete(id);

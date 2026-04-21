@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Kursa4API.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialFix : Migration
+    public partial class Init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -79,7 +79,6 @@ namespace Kursa4API.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    IdKniga = table.Column<int>(type: "int", nullable: false),
                     IsAvailable = table.Column<bool>(type: "bit", nullable: false),
                     Nazvanie = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
                 },
@@ -89,20 +88,21 @@ namespace Kursa4API.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "AbonimentnieKartochki",
+                name: "AbonimentnieKartochkis",
                 columns: table => new
                 {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     ChitatelId = table.Column<int>(type: "int", nullable: false),
-                    Id = table.Column<int>(type: "int", nullable: false),
-                    surname = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Surname = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DataAbonimenta = table.Column<DateOnly>(type: "date", nullable: false),
                     DataVozvrataAbonimenta = table.Column<DateOnly>(type: "date", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_AbonimentnieKartochki", x => x.ChitatelId);
+                    table.PrimaryKey("PK_AbonimentnieKartochkis", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Chitateli_AbonimentnieKartochki",
+                        name: "FK_AbonimentnieKartochkis_Chitateli_ChitatelId",
                         column: x => x.ChitatelId,
                         principalTable: "Chitateli",
                         principalColumn: "ChitatelId",
@@ -116,42 +116,37 @@ namespace Kursa4API.Migrations
                     id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     nazvanie = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ChitatelId = table.Column<int>(type: "int", nullable: false),
-                    dataVidachi = table.Column<DateOnly>(type: "date", nullable: false),
-                    dataVozvrata = table.Column<DateOnly>(type: "date", nullable: false),
-                    idKniga = table.Column<int>(type: "int", nullable: false)
+                    dataVidachi = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    dataVozvrata = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    idKniga = table.Column<int>(type: "int", nullable: false),
+                    KatalogKnigIdKniga = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_VidachaKnig", x => x.id);
                     table.ForeignKey(
-                        name: "FK_VidachaKnig_Chitateli",
-                        column: x => x.ChitatelId,
-                        principalTable: "Chitateli",
-                        principalColumn: "ChitatelId");
-                    table.ForeignKey(
-                        name: "FK_VidachaKnig_KatalogKnig",
-                        column: x => x.idKniga,
+                        name: "FK_VidachaKnig_KatalogKnig_KatalogKnigIdKniga",
+                        column: x => x.KatalogKnigIdKniga,
                         principalTable: "KatalogKnig",
                         principalColumn: "IdKniga");
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_VidachaKnig_ChitatelId",
-                table: "VidachaKnig",
+                name: "IX_AbonimentnieKartochkis_ChitatelId",
+                table: "AbonimentnieKartochkis",
                 column: "ChitatelId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_VidachaKnig_idKniga",
+                name: "IX_VidachaKnig_KatalogKnigIdKniga",
                 table: "VidachaKnig",
-                column: "idKniga");
+                column: "KatalogKnigIdKniga");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "AbonimentnieKartochki");
+                name: "AbonimentnieKartochkis");
 
             migrationBuilder.DropTable(
                 name: "Admin");

@@ -11,11 +11,9 @@ namespace Kursa4API.Models
         public int Id { get; set; }
         public int ChitatelId { get; set; }
         public string Surname { get; set; }
+        public DateTime? DataAbonimenta { get; set; }
+        public DateTime? DataVozvrataAbonimenta { get; set; }
 
-        public DateOnly DataAbonimenta { get; set; }
-
-        public DateOnly? DataVozvrataAbonimenta { get; set; }
-
-        public virtual Chitateli Chitateli { get; set; } = null!;
+        public virtual Chitateli Chitatel { get; set; }
     }
 }

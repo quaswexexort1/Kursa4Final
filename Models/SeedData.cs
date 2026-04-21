@@ -42,16 +42,16 @@ namespace Kursa4API.Models
                     {
                         ChitatelId = 1,
                         Surname = "Петров",
-                        DataAbonimenta = DateOnly.FromDateTime(DateTime.Now),
-                        DataVozvrataAbonimenta = DateOnly.FromDateTime(DateTime.Now.AddDays(112)),
+                        DataAbonimenta = DateTime.Now,
+                        DataVozvrataAbonimenta = DateTime.Now.AddDays(112),
                     },
 
                     new AbonimentnieKartochki
                     {
                         ChitatelId = 2,
                         Surname = "Сидорова",
-                        DataAbonimenta = DateOnly.FromDateTime(DateTime.Now),
-                        DataVozvrataAbonimenta = DateOnly.FromDateTime(DateTime.Now.AddDays(222)),
+                        DataAbonimenta = DateTime.Now,
+                        DataVozvrataAbonimenta = DateTime.Now.AddDays(212),
 
                     }
                 };

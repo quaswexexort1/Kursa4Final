@@ -24,26 +24,30 @@ namespace Kursa4API.Migrations
 
             modelBuilder.Entity("Kursa4API.Models.AbonimentnieKartochki", b =>
                 {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
                     b.Property<int>("ChitatelId")
                         .HasColumnType("int");
 
-                    b.Property<DateOnly>("DataAbonimenta")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("DataAbonimenta")
+                        .HasColumnType("datetime2");
 
-                    b.Property<DateOnly?>("DataVozvrataAbonimenta")
-                        .HasColumnType("date");
-
-                    b.Property<int>("Id")
-                        .HasColumnType("int");
+                    b.Property<DateTime?>("DataVozvrataAbonimenta")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Surname")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("surname");
+                        .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ChitatelId");
+                    b.HasKey("Id");
 
-                    b.ToTable("AbonimentnieKartochki", (string)null);
+                    b.HasIndex("ChitatelId");
+
+                    b.ToTable("AbonimentnieKartochkis");
                 });
 
             modelBuilder.Entity("Kursa4API.Models.Chitateli", b =>
@@ -210,9 +214,6 @@ namespace Kursa4API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("ChitatelId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("DataVidachi")
                         .HasColumnType("datetime2")
                         .HasColumnName("dataVidachi");
@@ -235,8 +236,6 @@ namespace Kursa4API.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ChitatelId");
-
                     b.HasIndex("KatalogKnigIdKniga");
 
                     b.ToTable("VidachaKnig", (string)null);
@@ -244,33 +243,20 @@ namespace Kursa4API.Migrations
 
             modelBuilder.Entity("Kursa4API.Models.AbonimentnieKartochki", b =>
                 {
-                    b.HasOne("Kursa4API.Models.Chitateli", "Chitateli")
-                        .WithOne("Chitatel")
-                        .HasForeignKey("Kursa4API.Models.AbonimentnieKartochki", "ChitatelId")
+                    b.HasOne("Kursa4API.Models.Chitateli", "Chitatel")
+                        .WithMany()
+                        .HasForeignKey("ChitatelId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_Chitateli_AbonimentnieKartochki");
+                        .IsRequired();
 
-                    b.Navigation("Chitateli");
+                    b.Navigation("Chitatel");
                 });
 
             modelBuilder.Entity("Kursa4API.Models.VidachaKnig", b =>
                 {
-                    b.HasOne("Kursa4API.Models.Chitateli", null)
-                        .WithMany("VidachaKnigs")
-                        .HasForeignKey("ChitatelId");
-
                     b.HasOne("Kursa4API.Models.KatalogKnig", null)
                         .WithMany("VidachaKnigs")
                         .HasForeignKey("KatalogKnigIdKniga");
-                });
-
-            modelBuilder.Entity("Kursa4API.Models.Chitateli", b =>
-                {
-                    b.Navigation("Chitatel")
-                        .IsRequired();
-
-                    b.Navigation("VidachaKnigs");
                 });
 
             modelBuilder.Entity("Kursa4API.Models.KatalogKnig", b =>
